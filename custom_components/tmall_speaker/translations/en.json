@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tmall Genie Bluetooth Speaker",
+        "description": "Enter the Bluetooth MAC of your Tmall Genie. The companion add-on tmall_bt_speaker default address is tmall_bt_speaker:8099.",
+        "data": {
+          "mac": "Bluetooth MAC",
+          "host": "Bridge host",
+          "port": "Bridge port"
+        }
+      }
+    },
+    "error": {
+      "cannot_reach_bridge": "Cannot reach the bridge. Make sure the tmall_bt_speaker add-on is installed and running."
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  }
+}

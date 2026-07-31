@@ -1,0 +1,6 @@
+{
+  "name": "Tmall BT Speaker",
+  "url": "https://github.com/C3H3-AI/tmall-bt-speaker",
+  "categories": ["integration", "media"],
+  "description": "让 Home Assistant 通过蓝牙把音频 / TTS 推到天猫精灵(方糖/IN糖等)出声的配套插件与集成"
+}

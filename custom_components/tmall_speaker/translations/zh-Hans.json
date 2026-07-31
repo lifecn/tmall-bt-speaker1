@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "天猫精灵蓝牙音箱",
+        "description": "输入天猫精灵的蓝牙 MAC（可在黑豹上执行 bluetoothctl devices 查看）。配套插件 tmall_bt_speaker 默认地址为 tmall_bt_speaker:8099。",
+        "data": {
+          "mac": "蓝牙 MAC 地址",
+          "host": "桥服务主机",
+          "port": "桥服务端口"
+        }
+      }
+    },
+    "error": {
+      "cannot_reach_bridge": "无法连接桥服务，请确认已安装并启动配套插件 tmall_bt_speaker"
+    },
+    "abort": {
+      "already_configured": "已经配置过了"
+    }
+  }
+}
