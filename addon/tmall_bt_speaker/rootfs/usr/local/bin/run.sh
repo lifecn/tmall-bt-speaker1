@@ -1,35 +1,30 @@
 #!/usr/bin/env bash
 # Tmall BT Speaker 配套插件启动脚本
-# 负责：启动 dbus / bluetoothd / PulseAudio(带蓝牙模块) / HTTP 桥
+# 关键：蓝牙适配器是独占设备，绝不在容器内再起 bluetoothd，
+#       统一复用宿主机 BlueZ（通过挂载的 /var/run/dbus D-Bus）。
+#       仅在本容器内隔离运行 PulseAudio，避免与 HA 自带的 hassio_audio 冲突。
 set -e
 
 PORT="${PORT:-8099}"
 MAC="${mac:-40:2A:8F:7A:1B:51}"
 AUTO_CONNECT="${auto_connect:-true}"
 
-echo "[tmall_bt] starting dbus"
-mkdir -p /run/dbus
-if ! pgrep -x dbus-daemon >/dev/null 2>&1; then
-  dbus-daemon --system --fork
+echo "[tmall_bt] using host BlueZ via D-Bus (/var/run/dbus)"
+if [ ! -S /var/run/dbus/system_bus_socket ]; then
+  echo "[tmall_bt][warn] host D-Bus socket not found; bluetoothctl will not work"
 fi
 
-echo "[tmall_bt] starting bluetoothd"
-if ! pgrep -x bluetoothd >/dev/null 2>&1; then
-  bluetoothd --compat --noplugin=sap --experimental &
-  sleep 2
-fi
-
-echo "[tmall_bt] starting PulseAudio (system)"
+echo "[tmall_bt] starting PulseAudio (isolated, in-container)"
 if ! pgrep -x pulseaudio >/dev/null 2>&1; then
   pulseaudio --system --discover --exit-idle-time=-1 --log-target=syslog &
-  sleep 2
+  sleep 3
 fi
 
-# 加载蓝牙音频发现模块（让天猫精灵连上后自动成为 A2DP sink）
+# 让已连接的蓝牙设备自动成为 A2DP 音频通道
 pactl load-module module-bluetooth-discover 2>/dev/null || true
 pactl load-module module-native-protocol-unix 2>/dev/null || true
 
-# 若设备已配对且开启 auto_connect，则尝试自动连接
+# 若已配对且开启自动连接，则尝试连上
 if [ "$AUTO_CONNECT" = "true" ] && [ -n "$MAC" ]; then
   echo "[tmall_bt] trusting + connecting $MAC"
   bluetoothctl trust "$MAC" >/dev/null 2>&1 || true
