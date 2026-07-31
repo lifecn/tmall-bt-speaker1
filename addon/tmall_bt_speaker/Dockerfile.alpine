@@ -4,7 +4,6 @@ FROM ${BUILD_FROM}
 # 安装蓝牙 + PulseAudio + 音频解码 + Python(HTTP 桥)
 RUN apk add --no-cache \
     bluez \
-    bluez-plugins \
     pulseaudio \
     pulseaudio-bluez \
     pulseaudio-utils \
