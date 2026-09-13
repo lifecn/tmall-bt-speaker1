@@ -3,9 +3,11 @@
   "name": "Tmall Speaker (天猫精灵蓝牙)",
   "codeowners": ["@C3H3-AI"],
   "config_flow": true,
+  "dependencies": [],
   "documentation": "https://github.com/C3H3-AI/tmall-bt-speaker",
   "integration_type": "hub",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/C3H3-AI/tmall-bt-speaker/issues",
   "requirements": [],
   "version": "0.1.0"
 }
