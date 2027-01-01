@@ -16,7 +16,7 @@ fi
 
 echo "[tmall_bt] starting PulseAudio (isolated, in-container)"
 if ! pgrep -x pulseaudio >/dev/null 2>&1; then
-  pulseaudio --system --discover --exit-idle-time=-1 --log-target=syslog &
+  pulseaudio --system --exit-idle-time=-1 --log-target=syslog --disallow-exit &
   sleep 3
 fi
 
