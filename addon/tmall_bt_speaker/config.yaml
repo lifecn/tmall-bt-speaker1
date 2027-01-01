@@ -1,5 +1,5 @@
 name: Tmall BT Speaker
-version: "0.1.1"
+version: "0.1.2"
 slug: tmall_bt_speaker
 description: 宿主机侧蓝牙音频桥，配合 HA 集成 tmall_speaker 让天猫精灵出声
 url: https://github.com/C3H3-AI/tmall-bt-speaker
@@ -9,6 +9,7 @@ arch:
 init: false
 startup: application
 host_network: false
+host_dbus: true
 privileged:
   - NET_ADMIN
   - SYS_ADMIN
@@ -17,9 +18,6 @@ devices:
   - /dev/bus/usb
 apparmor: disable
 full_access: true
-map:
-  - bluetooth:rw
-  - dbus:rw
 ports:
   8099/tcp: 8099
 options:
