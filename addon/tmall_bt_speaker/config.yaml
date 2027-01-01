@@ -19,6 +19,7 @@ apparmor: disable
 full_access: true
 map:
   - bluetooth:rw
+  - dbus:rw
 ports:
   8099/tcp: 8099
 options:
