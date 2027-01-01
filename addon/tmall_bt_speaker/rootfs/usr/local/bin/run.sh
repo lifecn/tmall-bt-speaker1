@@ -6,8 +6,10 @@
 set -e
 
 PORT="${PORT:-8099}"
-MAC="${mac:-40:2A:8F:7A:1B:51}"
-AUTO_CONNECT="${auto_connect:-true}"
+OPTS=/data/options.json
+MAC=$(python3 -c "import json;print(json.load(open('$OPTS')).get('mac',''))" 2>/dev/null || echo "40:2A:8F:7A:1B:51")
+AUTO_CONNECT=$(python3 -c "import json;print(str(json.load(open('$OPTS')).get('auto_connect', True)).lower())" 2>/dev/null || echo "true")
+echo "[tmall_bt] options: mac=$MAC auto_connect=$AUTO_CONNECT"
 
 echo "[tmall_bt] using host BlueZ via D-Bus (/var/run/dbus)"
 if [ ! -S /var/run/dbus/system_bus_socket ]; then
